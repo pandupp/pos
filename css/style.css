@@ -1,0 +1,253 @@
+/* Import Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+/* =================================================================
+   VARIABEL WARNA & GAYA DASAR
+   ================================================================= */
+:root {
+    --primary-color: #FD7E14; /* Oranye untuk tombol utama */
+    --background-color: #74C0FC; /* Biru muda untuk latar belakang */
+    --surface-color: #ffffff;   /* Putih untuk card dan area konten */
+    --text-color: #333;
+    --text-color-light: #f8f9fa;
+    --border-color: #e9ecef;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+}
+
+/* =================================================================
+   GAYA UNTUK HALAMAN LOGIN (index.html)
+   ================================================================= */
+.login-body {
+    background-color: var(--background-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ... (Gaya login tetap sama) ... */
+.login-container { width: 100%; max-width: 400px; }
+.login-form { text-align: center; }
+.login-title { color: var(--text-color-light); font-size: 2rem; margin-bottom: 8px; }
+.login-subtitle { color: var(--text-color-light); margin-bottom: 40px; }
+.input-group { margin-bottom: 20px; }
+.input-group input { width: 100%; padding: 16px; border: none; border-radius: 30px; font-size: 1rem; background-color: var(--surface-color); }
+.input-group input::placeholder { color: #aaa; }
+.btn-login { width: 100%; padding: 16px; border: none; border-radius: 30px; background-color: var(--primary-color); color: white; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: background-color 0.2s, transform 0.2s; }
+.btn-login:hover { background-color: #e66a00; transform: scale(1.02); }
+
+
+/* =================================================================
+   GAYA UNTUK HALAMAN POS, INVENTORY, & RIWAYAT
+   ================================================================= */
+
+.pos-body {
+    background-color: var(--background-color);
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Header Halaman */
+.page-header, .pos-header-monitor {
+    padding: 16px;
+    flex-shrink: 0;
+}
+.page-header h1 { color: var(--text-color-light); font-size: 1.5rem; }
+.pos-header-monitor { display: flex; gap: 12px; }
+.info-card { flex: 1; background-color: var(--surface-color); border-radius: 12px; padding: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.info-card p { font-size: 0.8rem; color: #6c757d; margin-bottom: 4px; }
+.info-card span { font-size: 1.1rem; font-weight: bold; color: var(--text-color); }
+
+/* Konten Utama (Area Putih) */
+.main-content {
+    flex-grow: 1;
+    background-color: var(--surface-color);
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    padding-bottom: 80px;
+}
+
+/* Search Bar */
+.search-container { padding: 16px 20px 0 20px; position: relative; }
+.search-container .fa-search { position: absolute; left: 38px; top: 33px; color: #aaa; }
+.search-container input { width: 100%; padding: 14px 20px 14px 45px; border-radius: 25px; border: 1px solid var(--border-color); font-size: 1rem; background-color: #f8f9fa; }
+.search-container input:focus { outline: none; border-color: var(--background-color); }
+
+/* Grid Produk (Halaman POS) */
+.product-grid { 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 16px; 
+    padding: 20px; 
+    overflow-y: auto; 
+    flex-grow: 1; 
+}
+.product-card { background-color: var(--surface-color); border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); padding: 12px; text-align: center; cursor: pointer; border: 1px solid var(--border-color); }
+.product-name { font-weight: 500; margin-bottom: 4px; font-size: 0.9rem; }
+.product-price { color: var(--primary-color); font-weight: bold; }
+
+/* Daftar Inventory & Riwayat */
+.inventory-list, .history-list { padding: 8px 0; overflow-y: auto; flex-grow: 1; }
+.inventory-item, .history-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border-color); }
+.history-item { cursor: pointer; }
+.inventory-item .item-name, .history-item .history-date { font-size: 1rem; font-weight: 500; margin-bottom: 4px; }
+.inventory-item .item-price, .history-item .history-items { font-size: 0.9rem; color: #6c757d; }
+.inventory-item .item-stock p, .history-item .history-total p { font-size: 1rem; color: var(--text-color); font-weight: bold; }
+
+/* Tombol Aksi di Inventory */
+.item-actions { display: flex; gap: 12px; }
+.action-btn { background: none; border: none; cursor: pointer; font-size: 1.1rem; padding: 5px; color: #888; }
+.action-btn.edit { color: #007bff; }
+.action-btn.delete { color: #dc3545; }
+
+/* Tombol Aksi Mengambang (Inventory) */
+.fab { position: absolute; bottom: 90px; right: 20px; width: 60px; height: 60px; border-radius: 50%; background-color: var(--primary-color); color: white; border: none; font-size: 1.5rem; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.2); cursor: pointer; transition: transform 0.2s; z-index: 99; }
+.fab:hover { transform: scale(1.1); }
+
+/* Navigasi Bawah */
+.bottom-nav { height: 70px; background-color: var(--background-color); display: flex; justify-content: space-around; align-items: center; flex-shrink: 0; border-top-left-radius: 24px; border-top-right-radius: 24px; }
+.nav-item { display: flex; flex-direction: column; align-items: center; color: var(--surface-color); text-decoration: none; opacity: 0.7; }
+.nav-item.active { opacity: 1; font-weight: bold; }
+.nav-item i { font-size: 1.5rem; margin-bottom: 4px; }
+.nav-item p { font-size: 0.75rem; }
+
+/* =================================================================
+   GAYA UNTUK BOTTOM SHEET KERANJANG
+   ================================================================= */
+.bottom-sheet {
+    position: fixed;
+    bottom: 70px;
+    left: 0;
+    right: 0;
+    height: 65vh;
+    max-height: 500px;
+    background-color: var(--surface-color);
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+    transform: translateY(calc(100% - 80px));
+    transition: transform 0.3s ease-out;
+    display: flex;
+    flex-direction: column;
+    z-index: 999;
+}
+.bottom-sheet.open { transform: translateY(0); }
+.sheet-handle { width: 50px; height: 5px; background-color: #ccc; border-radius: 2.5px; margin: 8px auto; cursor: grab; }
+.sheet-header { display: flex; justify-content: space-between; align-items: center; padding: 0 20px 12px 20px; border-bottom: 1px solid var(--border-color); flex-shrink: 0; }
+.sheet-header h2 { font-size: 1.2rem; }
+.clear-cart-btn { background: none; border: none; color: var(--primary-color); font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+.cart-items-list { padding: 16px 20px; overflow-y: auto; flex-grow: 1; }
+.cart-item-card { display: flex; align-items: center; margin-bottom: 16px; }
+.cart-item-card .item-info { flex-grow: 1; }
+.cart-item-card .item-name { font-weight: bold; }
+.cart-item-card .item-price { color: #6c757d; font-size: 0.9rem; }
+.cart-item-card .item-controls { display: flex; align-items: center; gap: 12px; }
+.cart-item-card .control-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border-color); background-color: #f8f9fa; font-size: 1.2rem; cursor: pointer; display: flex; justify-content: center; align-items: center; }
+.cart-item-card .item-quantity { font-weight: bold; font-size: 1.1rem; }
+.checkout-section { padding: 16px; background-color: var(--surface-color); box-shadow: 0 -4px 12px rgba(0,0,0,0.05); flex-shrink: 0; }
+.total-summary { display: flex; justify-content: space-between; margin-bottom: 12px; }
+.btn-checkout { width: 100%; padding: 16px; border-radius: 30px; font-size: 1.1rem; background-color: var(--primary-color); color: white; border: none; cursor: pointer; font-weight: bold; }
+.btn-checkout:disabled { background-color: #cccccc; cursor: not-allowed; }
+
+/* =================================================================
+   GAYA UNTUK MODAL
+   ================================================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.modal-content { background-color: var(--surface-color); padding: 24px; border-radius: 16px; width: 90%; max-width: 400px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); transform: scale(1); transition: transform 0.3s ease; }
+.modal-overlay.hidden .modal-content { transform: scale(0.9); }
+.modal-content h2 { margin-bottom: 16px; text-align: center; }
+.modal-content p { text-align: center; margin-bottom: 24px; line-height: 1.5; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: #555; }
+.form-group input { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 1rem; }
+.form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.form-actions button { padding: 12px 24px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.btn-primary { background-color: var(--primary-color); color: white; }
+.btn-secondary { background-color: var(--border-color); color: var(--text-color); }
+.btn-danger { background-color: #dc3545; color: white; }
+
+/* Gaya untuk Modal Detail Riwayat */
+.detail-header { display: flex; justify-content: space-between; font-size: 0.85rem; color: #6c757d; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed var(--border-color); }
+.detail-items-list { max-height: 200px; overflow-y: auto; margin-bottom: 12px; }
+.detail-item { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.detail-item .item-name { color: #333; }
+.detail-item .item-qty-price { color: #6c757d; }
+.detail-summary { display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border-color); font-size: 1.1rem; }
+
+/* Elemen Notifikasi */
+.notification {
+    position: fixed;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #28a745;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.3s ease, top 0.3s ease;
+}
+.notification.show {
+    opacity: 1;
+    top: 40px;
+}
+
+/* =================================================================
+   GAYA UNTUK CETAK STRUK
+   ================================================================= */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #receipt-container, #receipt-container * {
+        visibility: visible;
+    }
+
+    #receipt-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+}

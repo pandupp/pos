@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir - POS Sederhana</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="pos-body">
+    <div class="app-container">
+        <header class="pos-header-monitor">
+            <div class="info-card">
+                <p>Total Penjualan</p>
+                <span id="total-penjualan">Rp 0</span>
+            </div>
+            <div class="info-card">
+                <p>Transaksi</p>
+                <span id="jumlah-transaksi">0</span>
+            </div>
+            <div class="info-card">
+                <p>Item Terjual</p>
+                <span id="item-terjual">0</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+             <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Cari produk...">
+             </div>
+             <div id="product-list" class="product-grid">
+                <!-- Produk akan dimuat oleh JavaScript di sini -->
+             </div>
+        </main>
+
+        <!-- Panel Keranjang (sekarang di luar main-content) -->
+        <div id="cart-bottom-sheet" class="bottom-sheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-header">
+                <h2>Keranjang Belanja</h2>
+                <button id="clear-cart-btn" class="clear-cart-btn">Kosongkan</button>
+            </div>
+            <div id="cart-items-list" class="cart-items-list">
+                <!-- Item keranjang akan dimuat di sini -->
+            </div>
+            <div class="checkout-section">
+                <div class="total-summary">
+                    <span>Total (<span id="cart-item-count">0</span> item)</span>
+                    <strong id="cart-total-price">Rp 0</strong>
+                </div>
+                <button id="checkout-button" class="btn-checkout" disabled>Bayar Sekarang</button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="inventory.html" class="nav-item">
+                <i class="fas fa-boxes-stacked"></i>
+                <p>Inventory</p>
+            </a>
+            <a href="pos.html" class="nav-item active">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Keranjang</p>
+            </a>
+            <a href="riwayat.html" class="nav-item">
+                <i class="fas fa-history"></i>
+                <p>Riwayat</p>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Elemen Notifikasi Baru -->
+    <div id="notification" class="notification"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
